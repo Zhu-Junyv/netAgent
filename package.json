@@ -1,0 +1,52 @@
+{
+  "name": "dingzhen-agent-desktop",
+  "version": "2.0.0",
+  "description": "Dingzhen Agent 桌面运维值班终端",
+  "main": "main.js",
+  "author": "Dingzhen Agent",
+  "license": "MIT",
+  "scripts": {
+    "start": "node launch.js",
+    "dist": "electron-builder --win portable --x64"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.dingzhen.agent",
+    "productName": "Dingzhen Agent",
+    "electronDist": "node_modules/electron/dist",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "assets/**"
+    ],
+    "extraResources": [
+      {
+        "from": "./backend",
+        "to": "backend",
+        "filter": [
+          "**/*",
+          "!data/**"
+        ]
+      }
+    ],
+    "win": {
+      "target": [
+        "portable"
+      ],
+      "icon": "assets/icon.png",
+      "signAndEditExecutable": false
+    },
+    "portable": {
+      "artifactName": "Dingzhen-Agent-Desktop-${version}.exe"
+    }
+  }
+}
